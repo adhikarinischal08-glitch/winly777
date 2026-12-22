@@ -6,7 +6,7 @@ export interface FaqItem {
 export const faqItems: FaqItem[] = [
   {
     question: "How do I access games?",
-    answer: "Go to app.winly.com",
+    answer: "Go to app.winly777.com/login",
   },
   {
     question: "What is WINLY777?",

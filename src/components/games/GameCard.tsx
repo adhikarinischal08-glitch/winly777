@@ -2,9 +2,12 @@
 
 import { ArrowRight, Sparkles } from "lucide-react";
 import type { Game } from "@/data/games";
+import { BlogLink } from "@/components/blog/BlogLink";
+import { getGuideForGame } from "@/lib/blog";
 import { Button } from "@/components/ui/winly-button";
 import { useRevealVisible } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
+import { APP_LOGIN_URL } from "@/lib/links";
 
 interface GameCardProps {
   game: Game;
@@ -14,6 +17,7 @@ interface GameCardProps {
 
 export function GameCard({ game, className }: GameCardProps) {
   const [ref, inView] = useRevealVisible<HTMLElement>(0.15);
+  const guide = getGuideForGame(game.id);
   const isAvailable = game.status === "available";
 
   return (
@@ -34,7 +38,11 @@ export function GameCard({ game, className }: GameCardProps) {
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-strong">
         <img
           src={game.image}
-          alt={`${game.name} artwork`}
+          alt={`${game.name} game logo`}
+          width={640}
+          height={640}
+          loading="lazy"
+          decoding="async"
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
         <div
@@ -93,7 +101,7 @@ export function GameCard({ game, className }: GameCardProps) {
               variant="gold"
               size="sm"
               onClick={() => {
-                window.location.href = "https://app.winly777.com/#/login";
+                window.location.href = APP_LOGIN_URL;
               }}
               aria-label={`Play ${game.name} on WINLY777`}
               className="group/btn w-full justify-center bg-gradient-to-r from-gold via-amber-500 to-gold-dark font-bold text-[#160a04] shadow-[0_0_15px_rgba(245,158,11,0.3)] hover:brightness-110"
@@ -118,6 +126,14 @@ export function GameCard({ game, className }: GameCardProps) {
             </Button>
           )}
         </div>
+        {guide ? (
+          <BlogLink
+            href={guide.path}
+            className="rounded-sm py-1 text-center text-sm text-gold underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70"
+          >
+            {game.name} guide
+          </BlogLink>
+        ) : null}
       </div>
     </article>
   );

@@ -11,18 +11,18 @@ import { RedGlow } from "@/components/ui/effects";
 import { cn } from "@/lib/utils";
 
 const HOME_GAMES = [
-  { name: "Juwa", image: "/images/games/juwa777.png" },
-  { name: "Fire Kirin", image: "/images/games/firekirn.png" },
-  { name: "Cash Frenzy", image: "/images/games/cashfrenzy.png" },
-  { name: "Milky Way", image: "/images/games/milkyway.jpg.jpeg" },
+  { name: "Juwa", image: "/images/games/juwa-777.webp" },
+  { name: "Fire Kirin", image: "/images/games/fire-kirin.webp" },
+  { name: "Cash Frenzy", image: "/images/games/cash-frenzy.webp" },
+  { name: "Milky Way", image: "/images/games/milky-way-777.webp" },
 ];
 
 const GAMES_LIST = [
-  { name: "GameVault", image: "/images/games/gamevault.jpg.jpeg" },
-  { name: "Orion Stars", image: "/images/games/orionstars.jpg.jpeg" },
-  { name: "Las Vegas Sweeps", image: "/images/games/sweeps.png" },
-  { name: "Cash Frenzy", image: "/images/games/cashfrenzy.png" },
-  { name: "Juwa 2", image: "/images/games/juwa2.png" },
+  { name: "GameVault", image: "/images/games/game-vault-999.webp" },
+  { name: "Orion Stars", image: "/images/games/orion-stars.webp" },
+  { name: "Las Vegas Sweeps", image: "/images/games/las-vegas-sweeps.webp" },
+  { name: "Cash Frenzy", image: "/images/games/cash-frenzy.webp" },
+  { name: "Juwa 2", image: "/images/games/juwa-2-0.webp" },
 ];
 
 const PROFILE_MENU = ["My Games", "Platform Info", "Support"];
@@ -81,6 +81,9 @@ export function AppPreview() {
                           <img
                             src={game.image}
                             alt={`Concept screen thumbnail for ${game.name}`}
+                            width={320}
+                            height={320}
+                            loading="lazy"
                             className="absolute inset-0 h-full w-full object-cover"
                           />
                         </div>
@@ -121,6 +124,9 @@ export function AppPreview() {
                           <img
                             src={game.image}
                             alt={`Concept screen thumbnail for ${game.name}`}
+                            width={320}
+                            height={320}
+                            loading="lazy"
                             className="absolute inset-0 h-full w-full object-cover"
                           />
                         </div>

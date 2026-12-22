@@ -87,6 +87,10 @@ export function FeatureBento() {
                     <img
                       src={game.image}
                       alt={`${game.name} preview artwork`}
+                      width={640}
+                      height={640}
+                      loading="lazy"
+                      decoding="async"
                       className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover/shot:scale-105"
                     />
                     <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-2.5 pb-1.5 pt-5 text-xs font-semibold text-white">

@@ -24,7 +24,7 @@ export const games: Game[] = [
     id: "gamevault",
     name: "GameVault 999",
     slug: "gamevault",
-    image: "/images/games/gamevault.jpg.jpeg",
+    image: "/images/games/game-vault-999.webp",
     description:
       "A vault-style platform packed with popular titles and smooth cross-device play.",
     category: "Gaming Platform",
@@ -36,7 +36,7 @@ export const games: Game[] = [
     id: "juwa",
     name: "Juwa 777",
     slug: "juwa",
-    image: "/images/games/juwa777.png",
+    image: "/images/games/juwa-777.webp",
     description:
       "A flagship gaming platform featuring a colorful collection of arcade-style game rooms.",
     category: "Gaming Platform",
@@ -47,7 +47,7 @@ export const games: Game[] = [
     id: "juwa2",
     name: "Juwa 2.0",
     slug: "juwa2",
-    image: "/images/games/juwa2.png",
+    image: "/images/games/juwa-2-0.webp",
     description:
       "The sequel experience to Juwa with refreshed visuals and more game rooms to explore.",
     category: "Gaming Platform",
@@ -58,7 +58,7 @@ export const games: Game[] = [
     id: "firekirin",
     name: "Fire Kirin",
     slug: "firekirin",
-    image: "/images/games/firekirn.png",
+    image: "/images/games/fire-kirin.webp",
     description:
       "An action-packed fish game series famous for its fiery kirin bosses and fast rounds.",
     category: "Fish Games",
@@ -69,7 +69,7 @@ export const games: Game[] = [
     id: "orionstars",
     name: "Orion Stars",
     slug: "orionstars",
-    image: "/images/games/orionstars.jpg.jpeg",
+    image: "/images/games/orion-stars.webp",
     description:
       "A space-themed platform with a constellation of arcade and fish game favorites.",
     category: "Gaming Platform",
@@ -80,7 +80,7 @@ export const games: Game[] = [
     id: "milkyway",
     name: "Milky Way",
     slug: "milkyway",
-    image: "/images/games/milkyway.jpg.jpeg",
+    image: "/images/games/milky-way-777.webp",
     description:
       "A cosmic gaming platform with a whole galaxy of casual game rooms.",
     category: "Gaming Platform",
@@ -91,7 +91,7 @@ export const games: Game[] = [
     id: "lasvegassweeps",
     name: "Las Vegas Sweeps",
     slug: "lasvegassweeps",
-    image: "/images/games/sweeps.png",
+    image: "/images/games/las-vegas-sweeps.webp",
     description:
       "A Vegas-style gaming platform with a modern lobby and quick game access.",
     category: "Gaming Platform",
@@ -102,7 +102,7 @@ export const games: Game[] = [
     id: "cashfrenzy",
     name: "Cash Frenzy",
     slug: "cashfrenzy",
-    image: "/images/games/cashfrenzy.png",
+    image: "/images/games/cash-frenzy.webp",
     description:
       "A high-energy arcade and frenzy games platform with thrilling rewards.",
     category: "Arcade",

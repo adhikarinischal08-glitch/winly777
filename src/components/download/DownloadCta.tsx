@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/winly-button";
 import { Reveal } from "@/components/ui/Reveal";
 import { GoldGlow, ParticleField, RedGlow } from "@/components/ui/effects";
 import { useWinlyRouter } from "@/components/router";
+import { APP_LOGIN_URL } from "@/lib/links";
 
 /**
  * Closing CTA for the download page — routes to the register view
@@ -41,7 +42,7 @@ export function DownloadCta() {
                     />
                   }
                   onClick={() => {
-                    window.location.href = "https://app.winly777.com/#/login";
+                    window.location.href = APP_LOGIN_URL;
                   }}
                 >
                   Register Now

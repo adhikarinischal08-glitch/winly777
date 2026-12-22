@@ -10,7 +10,10 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Logo } from "@/components/ui/Logo";
+import { BlogLink } from "@/components/blog/BlogLink";
 import { useWinlyRouter } from "@/components/router";
+import { posts } from "@/lib/blog";
+import { APP_LOGIN_URL } from "@/lib/links";
 
 type RouteTarget = "/" | "/register" | "/download";
 
@@ -56,7 +59,7 @@ export function Footer() {
 
   const handleLink = (l: FooterLink) => {
     if (l.route === "/register") {
-      window.location.href = "https://app.winly777.com/#/login";
+      window.location.href = APP_LOGIN_URL;
       return;
     }
     if (l.section) goToSection(l.section);
@@ -69,7 +72,7 @@ export function Footer() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent"
       />
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8 lg:py-16">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-5 lg:px-8 lg:py-16">
         {/* Brand */}
         <div className="flex flex-col gap-4 lg:col-span-2 lg:max-w-sm">
           <Logo size="lg" />
@@ -105,6 +108,35 @@ export function Footer() {
                 </button>
               </li>
             ))}
+          </ul>
+        </nav>
+
+        {/* Guides */}
+        <nav aria-label="Game guides">
+          <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-gold">
+            Guides
+          </h2>
+          <ul className="flex flex-col gap-2.5">
+            {posts
+              .filter((p) => p.game)
+              .map((p) => (
+                <li key={p.slug}>
+                  <BlogLink
+                    href={p.path}
+                    className="rounded-sm text-sm text-muted-foreground transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70"
+                  >
+                    {p.game!.name}
+                  </BlogLink>
+                </li>
+              ))}
+            <li>
+              <BlogLink
+                href="/blog/"
+                className="rounded-sm text-sm text-gold transition-colors hover:text-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70"
+              >
+                All guides
+              </BlogLink>
+            </li>
           </ul>
         </nav>
 

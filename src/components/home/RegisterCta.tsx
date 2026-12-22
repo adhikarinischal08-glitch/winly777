@@ -4,6 +4,7 @@ import { ArrowRight, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { Button } from "@/components/ui/winly-button";
 import { Reveal } from "@/components/ui/Reveal";
 import { GoldGlow, ParticleField, RedGlow } from "@/components/ui/effects";
+import { APP_LOGIN_URL } from "@/lib/links";
 
 /**
  * High-conversion closing call-to-action for the WINLY777 landing page.
@@ -51,7 +52,7 @@ export function RegisterCta() {
                 <Button
                   size="xl"
                   onClick={() => {
-                    window.location.href = "https://app.winly777.com/#/login";
+                    window.location.href = APP_LOGIN_URL;
                   }}
                   className="bg-gradient-to-r from-gold via-amber-400 to-amber-500 font-black text-[#160a04] shadow-[0_0_35px_rgba(245,158,11,0.65)] hover:scale-105 hover:brightness-110 transition-all duration-300 px-8 py-4 text-base"
                   iconRight={<ArrowRight className="h-5 w-5" aria-hidden="true" />}

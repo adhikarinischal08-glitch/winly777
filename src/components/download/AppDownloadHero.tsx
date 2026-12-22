@@ -28,21 +28,21 @@ interface FloatingGame {
 const FLOATING_GAMES: FloatingGame[] = [
   {
     name: "Orion Stars",
-    image: "/images/games/orionstars.jpg.jpeg",
+    image: "/images/games/orion-stars.webp",
     position: "left-0 top-14 sm:left-4",
     floatClass: "animate-float",
     delay: 0.55,
   },
   {
     name: "Fire Kirin",
-    image: "/images/games/firekirn.png",
+    image: "/images/games/fire-kirin.webp",
     position: "right-0 top-[46%] sm:right-2",
     floatClass: "animate-float-slow",
     delay: 0.7,
   },
   {
     name: "Cash Frenzy",
-    image: "/images/games/cashfrenzy.png",
+    image: "/images/games/cash-frenzy.webp",
     position: "bottom-10 left-2 sm:left-6",
     floatClass: "animate-float-slow",
     delay: 0.85,
@@ -82,7 +82,7 @@ export function AppDownloadHero() {
           </span>
 
           <h1 className="mt-5 text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-            <span className="block text-foreground">Gaming Experience</span>
+            <span className="block text-foreground">WINLY777 App</span>
             <span className="block text-gold-gradient">
               Coming to Your Phone
             </span>
@@ -142,8 +142,10 @@ export function AppDownloadHero() {
                 <PhoneScreenHeader />
                 <div className="relative mx-auto mt-6 h-16 w-16 overflow-hidden rounded-full ring-2 ring-gold/50">
                   <img
-                    src="/images/games/gamevault.jpg.jpeg"
-                    alt="WINLY777 brand artwork"
+                    src="/images/games/game-vault-999.webp"
+                    alt="GameVault 999 game logo"
+                    width={64}
+                    height={64}
                     className="absolute inset-0 h-full w-full object-cover"
                   />
                 </div>
@@ -181,7 +183,9 @@ export function AppDownloadHero() {
                 <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg">
                   <img
                     src={game.image}
-                    alt={`${game.name} artwork`}
+                    alt={`${game.name} game logo`}
+                    width={36}
+                    height={36}
                     className="absolute inset-0 h-full w-full object-cover"
                   />
                 </div>

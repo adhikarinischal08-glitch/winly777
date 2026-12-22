@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { GoldGlow, GridBackground, RedGlow } from "@/components/ui/effects";
 import { cn } from "@/lib/utils";
+import { APP_LOGIN_URL } from "@/lib/links";
 
 interface StepData {
   number: string;
@@ -35,7 +36,7 @@ const STEPS: StepData[] = [
     description:
       "Get started by filling out your basic registration details on the WINLY777 web platform. The process takes less than a minute — one unified account for all sweepstakes games.",
     tags: ["Fast Sign-up", "Secure", "Instant Access"],
-    image: "/images/howitwork/register.png",
+    image: "/images/howitwork/register.webp",
     icon: UserPlus,
   },
   {
@@ -46,7 +47,7 @@ const STEPS: StepData[] = [
     description:
       "Sign in with your credentials at app.winly777.com from any device. Clean, modern dashboard with 24/7 secure session management.",
     tags: ["Cross-Device", "Secure Session", "Web App"],
-    image: "/images/howitwork/login.png",
+    image: "/images/howitwork/login.webp",
     icon: LogIn,
   },
   {
@@ -57,7 +58,7 @@ const STEPS: StepData[] = [
     description:
       "Collect your welcome bonus instantly upon joining. Unlock daily login streak rewards — free points to explore games risk-free.",
     tags: ["Welcome Bonus", "Daily Perks", "Free Credits"],
-    image: "/images/howitwork/signupbonus.png",
+    image: "/images/howitwork/signupbonus.webp",
     icon: Sparkles,
   },
   {
@@ -68,7 +69,7 @@ const STEPS: StepData[] = [
     description:
       "Load funds and convert to Gold Points instantly. Fast deposits keep your balance ready with real-time sync across all games.",
     tags: ["Gold Points", "Instant Top-Up", "Secure Wallet"],
-    image: "/images/howitwork/addmoney.png",
+    image: "/images/howitwork/addmoney.webp",
     icon: Wallet,
   },
   {
@@ -79,7 +80,7 @@ const STEPS: StepData[] = [
     description:
       "Pick from Juwa 777, Juwa 2.0, and GameVault 999 — the highest-rated sweepstakes platforms — directly from your lobby.",
     tags: ["Juwa 2.0", "Juwa 777", "GameVault 999"],
-    image: "/images/howitwork/chooseyougame.png",
+    image: "/images/howitwork/chooseyougame.webp",
     icon: Gamepad2,
   },
   {
@@ -90,7 +91,7 @@ const STEPS: StepData[] = [
     description:
       "Generate and link your game credentials in a single tap. All game IDs stay organized under your master WINLY777 profile.",
     tags: ["Auto-Provisioned", "Centralized", "Instant Linking"],
-    image: "/images/howitwork/gameaccount.png",
+    image: "/images/howitwork/gameaccount.webp",
     icon: KeyRound,
   },
   {
@@ -101,7 +102,7 @@ const STEPS: StepData[] = [
     description:
       "Win across your favorite games and redeem Gold Points via Cash App, Chime, or Card. Rapid payout turnaround, every time.",
     tags: ["Cash App", "Chime", "Card", "Fast Payouts"],
-    image: "/images/howitwork/cashout.png",
+    image: "/images/howitwork/cashout.webp",
     icon: Trophy,
   },
 ];
@@ -122,7 +123,7 @@ function MobileStepCard({ step, isLast }: { step: StepData; isLast: boolean }) {
           <span className="font-mono text-[10px] font-bold text-gold">{step.number}/07</span>
         </div>
         <div className="aspect-[1920/920] w-full">
-          <img src={step.image} alt={step.title} className="h-full w-full object-cover" loading="lazy" />
+          <img src={step.image} alt={step.title} width={1280} height={598} className="h-full w-full object-cover" loading="lazy" decoding="async" />
         </div>
       </div>
       <div className="px-1">
@@ -148,7 +149,7 @@ function MobileStepCard({ step, isLast }: { step: StepData; isLast: boolean }) {
         </div>
         {isLast && (
           <a
-            href="https://app.winly777.com/#/login"
+            href={APP_LOGIN_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-4 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-gold to-amber-500 px-5 py-2.5 text-sm font-bold text-[#160a04] shadow-[0_0_15px_rgba(245,158,11,0.5)] hover:brightness-110"
@@ -236,7 +237,7 @@ export function HowItWorks() {
             <span className="h-1.5 w-1.5 rounded-full bg-gold animate-pulse" />
             How It Works
           </div>
-          <h2 id="how-it-works-heading" className="mt-3 text-2xl font-black tracking-tight text-foreground sm:text-3xl">
+          <h2 className="mt-3 text-2xl font-black tracking-tight text-foreground sm:text-3xl">
             Get Started in{" "}
             <span className="bg-gradient-to-r from-gold-light via-gold to-amber-500 bg-clip-text text-transparent">
               7 Simple Steps
@@ -326,7 +327,10 @@ export function HowItWorks() {
                             src={step.image}
                             alt={`${step.title} screen`}
                             className="h-full w-full object-cover"
-                            loading="eager"
+                            width={1280}
+                            height={598}
+                            loading="lazy"
+                            decoding="async"
                           />
                           <div
                             aria-hidden="true"
@@ -427,7 +431,7 @@ export function HowItWorks() {
                       {/* Play Now on last step */}
                       {idx === STEPS.length - 1 && (
                         <a
-                          href="https://app.winly777.com/#/login"
+                          href={APP_LOGIN_URL}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="self-start inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-gold to-amber-500 px-6 py-3 text-sm font-bold text-[#160a04] shadow-[0_0_20px_rgba(245,158,11,0.55)] hover:brightness-110 transition-all"

@@ -5,6 +5,7 @@ import { ExternalLink, Plus } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { faqItems } from "@/data/faq";
 import { cn } from "@/lib/utils";
+import { APP_LOGIN_URL } from "@/lib/links";
 
 /**
  * Accessible FAQ accordion with interactive links and smooth expandable transitions.
@@ -13,17 +14,17 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const renderAnswer = (answer: string) => {
-    if (answer.includes("app.winly.com") || answer.includes("app.winly777.com")) {
+    if (answer.includes("app.winly777.com")) {
       return (
         <span className="inline-flex items-center gap-1.5 flex-wrap">
           <span>Go to</span>
           <a
-            href="https://app.winly777.com/#/login"
+            href={APP_LOGIN_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 font-bold text-gold underline hover:text-gold-light transition-colors"
           >
-            app.winly777.com <ExternalLink className="h-3.5 w-3.5" />
+            app.winly777.com/login <ExternalLink className="h-3.5 w-3.5" />
           </a>
         </span>
       );

@@ -13,6 +13,7 @@ import {
 import { useWinlyRouter } from "@/components/router";
 import { games, type Game } from "@/data/games";
 import { cn } from "@/lib/utils";
+import { APP_LOGIN_URL } from "@/lib/links";
 
 /* ------------------------------- helpers ------------------------------- */
 
@@ -44,7 +45,7 @@ function FloatingGameCard({
       )}
     >
       <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg">
-        <img src={game.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={game.image} alt="" width={40} height={40} className="absolute inset-0 h-full w-full object-cover" />
       </span>
       <span className="whitespace-nowrap text-xs font-semibold text-foreground">
         {game.name}
@@ -106,8 +107,11 @@ function HeroVisual() {
               ariaLabel="WINLY777 app preview showing the mobile app homepage"
             >
               <img
-                src="/images/app-homepage.png"
+                src="/images/app-homepage.webp"
                 alt="WINLY777 app homepage preview"
+                width={361}
+                height={774}
+                fetchPriority="high"
                 className="absolute inset-0 h-full w-full object-cover"
               />
             </PhoneMockup>
@@ -182,14 +186,15 @@ export function Hero() {
                 id="home-heading"
                 className="animate-in fade-in slide-in-from-bottom-4 mt-6 text-4xl font-bold tracking-tight text-foreground duration-600 [animation-delay:120ms] sm:text-5xl lg:text-6xl xl:text-7xl"
               >
-                <span className="block">Your Games.</span>
-                <span className="block">Your Points.</span>
-                <span className="block text-gold-gradient">One Platform.</span>
+                <span className="block">Play Juwa </span>
+                <span className="block">&amp; Game Vault </span>
+                <span className="block text-gold-gradient">Online</span>
               </h1>
 
               <p className="animate-in fade-in slide-in-from-bottom-4 mt-5 max-w-xl text-base text-muted-foreground duration-600 [animation-delay:220ms] md:text-lg">
-                Discover supported games, create your WINLY777 account, manage your
-                gaming profile, and stay ready for the upcoming mobile experience.
+                Your games, your points, one platform. Use one WINLY777 account for Juwa
+                777, Juwa 2.0 and GameVault 999, and read our guides to Fire Kirin, Orion
+                Stars, Milky Way and more.
               </p>
 
               <div className="animate-in fade-in slide-in-from-bottom-4 mt-8 flex flex-col gap-4 duration-600 [animation-delay:320ms]">
@@ -197,7 +202,7 @@ export function Hero() {
                   <Button
                     size="lg"
                     onClick={() => {
-                      window.location.href = "https://app.winly777.com/#/login";
+                      window.location.href = APP_LOGIN_URL;
                     }}
                     className="w-full sm:w-auto bg-gradient-to-r from-gold via-amber-400 to-amber-500 font-extrabold text-[#160a04] shadow-[0_0_25px_rgba(245,158,11,0.5)] hover:scale-105 hover:brightness-110 transition-all"
                   >
@@ -222,11 +227,11 @@ export function Hero() {
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 border-t border-white/10 text-xs text-white/60">
                   <span className="flex items-center gap-1.5">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.9)]" />
-                    Zero Download Needed
+                    Sign Up in Your Browser
                   </span>
                   <span className="flex items-center gap-1.5">
                     <span className="h-1.5 w-1.5 rounded-full bg-gold shadow-[0_0_6px_rgba(245,158,11,0.9)]" />
-                    Play in Any Browser
+                    One Account, Multiple Games
                   </span>
                   <span className="flex items-center gap-1.5">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.9)]" />

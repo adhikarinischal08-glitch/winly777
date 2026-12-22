@@ -67,7 +67,7 @@ export function Logo({
     >
       <span className="relative flex shrink-0 overflow-hidden rounded-xl border border-gold/40 shadow-[0_0_15px_rgba(234,179,8,0.35)] transition-transform duration-300 hover:scale-105">
         <img
-          src="/images/winly-logo.png"
+          src="/images/winly-logo.webp"
           alt="WINLY777 Crown 777 Logo"
           width={config.icon}
           height={config.icon}

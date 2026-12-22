@@ -84,10 +84,16 @@ export function MobileMenu({
         >
           {items.map((item, i) => {
             const active = activeChecker(item);
+            const Tag = item.route ? "a" : "button";
             return (
-              <button
+              <Tag
                 key={item.label}
-                onClick={() => onNavigate(item)}
+                href={item.route}
+                onClick={(e: React.MouseEvent) => {
+                  if (item.route && (e.metaKey || e.ctrlKey || e.shiftKey)) return;
+                  e.preventDefault();
+                  onNavigate(item);
+                }}
                 aria-current={active ? "page" : undefined}
                 style={{ animationDelay: `${80 + i * 60}ms` }}
                 className={cn(
@@ -105,7 +111,7 @@ export function MobileMenu({
                     className="h-1.5 w-1.5 rounded-full bg-gold shadow-[0_0_8px_rgba(212,168,75,0.9)]"
                   />
                 ) : null}
-              </button>
+              </Tag>
             );
           })}
 

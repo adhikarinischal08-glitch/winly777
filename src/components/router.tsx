@@ -9,12 +9,18 @@ import {
   useState,
 } from "react";
 
-export type View = "home" | "register" | "download";
+import { getSeo } from "@/lib/seo";
+import { APP_LOGIN_URL } from "@/lib/links";
+
+export type View = "home" | "register" | "download" | "blog" | "post";
+export type RoutePath = "/" | "/register" | "/download" | `/blog/${string}`;
 
 export interface WinlyRouter {
   view: View;
-  /** Navigate between views: '/', '/register', '/download' */
-  navigate: (to: "/" | "/register" | "/download") => void;
+  /** Normalised path of the current page, with a trailing slash */
+  path: string;
+  /** Navigate to a page without a full reload */
+  navigate: (to: RoutePath) => void;
   /** Scroll to a landing-page section, switching to Home first if needed */
   goToSection: (id: string) => void;
 }
@@ -66,8 +72,33 @@ export function captureAndGetReferralCode(): string {
   }
 }
 
-function parseLocation(defaultView?: View): { view: View; section?: string } {
-  if (typeof window === "undefined") return { view: defaultView || "home" };
+const PATHS = { home: "/", register: "/register/", download: "/download/" } as const;
+
+function parseBlogPath(pathname: string): { view: View; path: string } | null {
+  const [first, slug] = pathname.toLowerCase().split("/").filter(Boolean);
+  if (first !== "blog") return null;
+  return slug
+    ? { view: "post", path: `/blog/${slug}/` }
+    : { view: "blog", path: "/blog/" };
+}
+
+interface Route {
+  view: View;
+  path: string;
+  section?: string;
+}
+
+function parseLocation(initialPath = "/"): Route {
+  // Prerender: no window, so the page being built is passed in
+  if (typeof window === "undefined") {
+    const isDownload = initialPath.startsWith("/download");
+    return (
+      parseBlogPath(initialPath) ?? {
+        view: isDownload ? "download" : "home",
+        path: isDownload ? PATHS.download : PATHS.home,
+      }
+    );
+  }
 
   captureAndGetReferralCode();
 
@@ -84,38 +115,45 @@ function parseLocation(defaultView?: View): { view: View; section?: string } {
   }
 
   // 1. Pathname navigation
+  const blog = parseBlogPath(path);
+  if (blog) return blog;
   if (path.endsWith("/register") || path.endsWith("/register/")) {
-    window.location.href = "https://app.winly777.com/#/login";
-    return { view: "register" };
+    window.location.href = APP_LOGIN_URL;
+    return { view: "register", path: PATHS.register };
   }
   if (path.endsWith("/download") || path.endsWith("/download/")) {
-    return { view: "download" };
+    return { view: "download", path: PATHS.download };
   }
 
   // 2. Hash legacy fallback (e.g. #register -> redirect cleanly to /register)
   if (hash === "register") {
-    window.location.href = "https://app.winly777.com/#/login";
-    return { view: "register" };
+    window.location.href = APP_LOGIN_URL;
+    return { view: "register", path: PATHS.register };
   }
   if (hash === "download") {
-    window.history.replaceState({ view: "download" }, "", `/download`);
-    return { view: "download" };
+    window.history.replaceState({ view: "download" }, "", PATHS.download);
+    return { view: "download", path: PATHS.download };
   }
   if (hash === "home" || hash === "top") {
-    return { view: "home" };
+    return { view: "home", path: PATHS.home };
   }
   if (hash && hash !== "") {
-    return { view: "home", section: hash };
+    return { view: "home", path: PATHS.home, section: hash };
   }
 
-  return { view: defaultView || "home" };
+  return { view: "home", path: PATHS.home };
 }
 
-const VIEW_TITLES: Record<View, string> = {
-  home: "WINLY777 | Gaming & Entertainment Platform",
-  register: "Create Your Account | WINLY777",
-  download: "Download the App | WINLY777",
-};
+/** Keep head tags in step with in-app navigation (the build writes the initial ones). */
+function applySeo(path: string) {
+  const seo = getSeo(path);
+  document.title = seo.title;
+  const set = (selector: string, attr: string, value: string) =>
+    document.head.querySelector(selector)?.setAttribute(attr, value);
+  set('meta[name="description"]', "content", seo.description);
+  set('meta[name="robots"]', "content", seo.noindex ? "noindex" : "index, follow, max-image-preview:large");
+  set('link[rel="canonical"]', "href", seo.canonical);
+}
 
 function scrollToId(id: string, behavior: ScrollBehavior = "smooth") {
   const el = document.getElementById(id);
@@ -128,22 +166,23 @@ function scrollToId(id: string, behavior: ScrollBehavior = "smooth") {
 
 export function RouterProvider({
   children,
-  defaultView,
+  initialPath,
 }: {
   children: React.ReactNode;
-  defaultView?: View;
+  initialPath?: string;
 }) {
-  const [view, setView] = useState<View>(() => parseLocation(defaultView).view);
+  const [route, setRoute] = useState<Route>(() => parseLocation(initialPath));
+  const { view, path } = route;
   const pendingSection = useRef<string | null>(null);
 
   // Synchronize state on popstate & hashchange
   useEffect(() => {
     const apply = () => {
-      const { view: v, section } = parseLocation(defaultView);
-      if (v === "home" && section) {
-        pendingSection.current = section;
+      const next = parseLocation();
+      if (next.view === "home" && next.section) {
+        pendingSection.current = next.section;
       }
-      setView(v);
+      setRoute(next);
     };
 
     window.addEventListener("hashchange", apply);
@@ -152,13 +191,14 @@ export function RouterProvider({
       window.removeEventListener("hashchange", apply);
       window.removeEventListener("popstate", apply);
     };
-  }, [defaultView]);
+  }, []);
 
   // Update title & handle section scrolling
   useEffect(() => {
-    document.title = VIEW_TITLES[view] || VIEW_TITLES.home;
+    applySeo(path);
     if (view !== "home") {
-      window.scrollTo({ top: 0, behavior: "auto" });
+      // Keep deep links to an article heading (#section) working
+      if (!window.location.hash) window.scrollTo({ top: 0, behavior: "instant" });
       return;
     }
     const target = pendingSection.current;
@@ -167,33 +207,34 @@ export function RouterProvider({
       const t = setTimeout(() => scrollToId(target), 80);
       return () => clearTimeout(t);
     }
-  }, [view]);
+  }, [view, path]);
 
-  const navigate = useCallback((to: "/" | "/register" | "/download") => {
+  const navigate = useCallback((to: RoutePath) => {
     if (to === "/register") {
-      window.location.href = "https://app.winly777.com/#/login";
+      window.location.href = APP_LOGIN_URL;
       return;
     }
 
-    const targetView: View = to === "/download" ? "download" : "home";
+    const next: Route =
+      parseBlogPath(to) ??
+      (to === "/download"
+        ? { view: "download", path: PATHS.download }
+        : { view: "home", path: PATHS.home });
 
-    setView(targetView);
-
-    const targetPath = to;
-
-    if (window.location.pathname !== targetPath) {
-      window.history.pushState({ view: targetView }, "", targetPath);
+    if (window.location.pathname !== next.path) {
+      window.history.pushState({ view: next.view }, "", next.path);
     }
+    setRoute(next);
 
     if (to === "/") {
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
-      window.scrollTo({ top: 0, behavior: "auto" });
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
   }, []);
 
   const goToSection = useCallback((id: string) => {
-    setView("home");
+    setRoute({ view: "home", path: PATHS.home });
 
     if (window.location.pathname !== "/") {
       window.history.pushState({ view: "home" }, "", `/#${id}`);
@@ -210,7 +251,7 @@ export function RouterProvider({
   }, []);
 
   return (
-    <RouterContext.Provider value={{ view, navigate, goToSection }}>
+    <RouterContext.Provider value={{ view, path, navigate, goToSection }}>
       {children}
     </RouterContext.Provider>
   );

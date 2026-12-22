@@ -6,8 +6,7 @@ import { ArrowRight, Loader2 } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/winly-button";
 import { GoldGlow, ParticleField, RedGlow } from "@/components/ui/effects";
-
-const LOGIN_URL = "https://app.winly777.com/#/login";
+import { APP_LOGIN_URL } from "@/lib/links";
 
 /**
  * Register view — automatically redirects users to the official WINLY777 web application.
@@ -15,7 +14,7 @@ const LOGIN_URL = "https://app.winly777.com/#/login";
 export function RegisterView() {
   useEffect(() => {
     if (typeof window !== "undefined") {
-      window.location.href = LOGIN_URL;
+      window.location.href = APP_LOGIN_URL;
     }
   }, []);
 
@@ -43,7 +42,7 @@ export function RegisterView() {
         </p>
 
         <div className="mt-8">
-          <a href={LOGIN_URL} className="inline-block">
+          <a href={APP_LOGIN_URL} className="inline-block">
             <Button
               size="lg"
               iconRight={<ArrowRight className="h-4 w-4" aria-hidden="true" />}

@@ -7,13 +7,14 @@ import { Button } from "@/components/ui/winly-button";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { useWinlyRouter, type View } from "@/components/router";
 import { cn } from "@/lib/utils";
+import { APP_LOGIN_URL } from "@/lib/links";
 
 export interface NavItem {
   label: string;
   /** Section id (home view) */
   section?: string;
   /** Route target */
-  route?: "/" | "/register" | "/download";
+  route?: "/" | "/register" | "/download" | "/blog/";
 }
 
 const NAV_ITEMS: NavItem[] = [
@@ -21,6 +22,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Games", section: "games" },
   { label: "How It Works", section: "how-it-works" },
   { label: "FAQ", section: "faq" },
+  { label: "Blog", route: "/blog/" },
 ];
 
 export function Header() {
@@ -99,6 +101,7 @@ export function Header() {
 
   const isItemActive = (item: NavItem) => {
     if (item.route === "/") return view === "home" && !activeSection;
+    if (item.route === "/blog/") return view === "blog" || view === "post";
     if (item.route) return view === (item.route.slice(1) as View);
     return view === "home" && activeSection === item.section;
   };
@@ -131,10 +134,17 @@ export function Header() {
           <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
             {NAV_ITEMS.map((item) => {
               const active = isItemActive(item);
+              // Pages are real links so crawlers can follow them; sections are buttons
+              const Tag = item.route ? "a" : "button";
               return (
-                <button
+                <Tag
                   key={item.label}
-                  onClick={() => handleNav(item)}
+                  href={item.route}
+                  onClick={(e: React.MouseEvent) => {
+                    if (item.route && (e.metaKey || e.ctrlKey || e.shiftKey)) return;
+                    e.preventDefault();
+                    handleNav(item);
+                  }}
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "relative rounded-lg px-4 py-2 text-sm transition-colors duration-200",
@@ -151,7 +161,7 @@ export function Header() {
                       className="absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-gold shadow-[0_0_8px_rgba(212,168,75,0.8)]"
                     />
                   ) : null}
-                </button>
+                </Tag>
               );
             })}
           </nav>
@@ -160,7 +170,7 @@ export function Header() {
             <Button
               size="sm"
               onClick={() => {
-                window.location.href = "https://app.winly777.com/#/login";
+                window.location.href = APP_LOGIN_URL;
               }}
               className="hidden sm:inline-flex bg-gradient-to-r from-gold via-amber-400 to-amber-500 font-extrabold text-[#160a04] shadow-[0_0_15px_rgba(245,158,11,0.4)] hover:brightness-110 hover:scale-105 transition-all"
             >
@@ -186,7 +196,7 @@ export function Header() {
         onNavigate={handleNav}
         onRegister={() => {
           setMenuOpen(false);
-          window.location.href = "https://app.winly777.com/#/login";
+          window.location.href = APP_LOGIN_URL;
         }}
         activeChecker={isItemActive}
       />

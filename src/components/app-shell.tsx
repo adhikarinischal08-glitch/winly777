@@ -9,6 +9,7 @@ import { HomeView } from "@/components/home/HomeView";
 import { BlogIndex } from "@/components/blog/BlogIndex";
 import { BlogPostView } from "@/components/blog/BlogPostView";
 import { DownloadView } from "@/components/download/DownloadView";
+import { NotFoundView } from "@/components/not-found/NotFoundView";
 
 function ShellInner() {
   const { view, path } = useWinlyRouter();
@@ -16,9 +17,7 @@ function ShellInner() {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <NoiseOverlay className="pointer-events-none fixed inset-0 z-[60]" />
-      {view !== "home" && view !== "blog" && view !== "post" ? (
-        <AnnouncementBar />
-      ) : null}
+      {view === "download" ? <AnnouncementBar /> : null}
       <Header />
       <main
         key={path}
@@ -29,6 +28,7 @@ function ShellInner() {
         {view === "download" ? <DownloadView /> : null}
         {view === "blog" ? <BlogIndex /> : null}
         {view === "post" ? <BlogPostView slug={path.split("/")[2]} /> : null}
+        {view === "not-found" ? <NotFoundView /> : null}
       </main>
       <Footer />
     </div>

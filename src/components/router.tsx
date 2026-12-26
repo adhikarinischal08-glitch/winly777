@@ -12,7 +12,7 @@ import {
 import { getSeo } from "@/lib/seo";
 import { APP_LOGIN_URL } from "@/lib/links";
 
-export type View = "home" | "register" | "download" | "blog" | "post";
+export type View = "home" | "register" | "download" | "blog" | "post" | "not-found";
 export type RoutePath = "/" | "/register" | "/download" | `/blog/${string}`;
 
 export interface WinlyRouter {
@@ -75,11 +75,11 @@ export function captureAndGetReferralCode(): string {
 const PATHS = { home: "/", register: "/register/", download: "/download/" } as const;
 
 function parseBlogPath(pathname: string): { view: View; path: string } | null {
-  const [first, slug] = pathname.toLowerCase().split("/").filter(Boolean);
-  if (first !== "blog") return null;
-  return slug
-    ? { view: "post", path: `/blog/${slug}/` }
-    : { view: "blog", path: "/blog/" };
+  const parts = pathname.toLowerCase().split("/").filter(Boolean);
+  if (parts[0] !== "blog") return null;
+  if (parts.length === 1) return { view: "blog", path: "/blog/" };
+  if (parts.length === 2) return { view: "post", path: `/blog/${parts[1]}/` };
+  return null;
 }
 
 interface Route {
@@ -91,13 +91,16 @@ interface Route {
 function parseLocation(initialPath = "/"): Route {
   // Prerender: no window, so the page being built is passed in
   if (typeof window === "undefined") {
-    const isDownload = initialPath.startsWith("/download");
-    return (
-      parseBlogPath(initialPath) ?? {
-        view: isDownload ? "download" : "home",
-        path: isDownload ? PATHS.download : PATHS.home,
-      }
-    );
+    const clean = initialPath.split("?")[0].split("#")[0].toLowerCase();
+    const blog = parseBlogPath(clean);
+    if (blog) return blog;
+    if (clean === "/download" || clean === "/download/") {
+      return { view: "download", path: PATHS.download };
+    }
+    if (clean === "/" || clean === "" || clean === "/index.html") {
+      return { view: "home", path: PATHS.home };
+    }
+    return { view: "not-found", path: clean };
   }
 
   captureAndGetReferralCode();
@@ -117,12 +120,15 @@ function parseLocation(initialPath = "/"): Route {
   // 1. Pathname navigation
   const blog = parseBlogPath(path);
   if (blog) return blog;
-  if (path.endsWith("/register") || path.endsWith("/register/")) {
+  if (path === "/register" || path === "/register/") {
     window.location.href = APP_LOGIN_URL;
     return { view: "register", path: PATHS.register };
   }
-  if (path.endsWith("/download") || path.endsWith("/download/")) {
+  if (path === "/download" || path === "/download/") {
     return { view: "download", path: PATHS.download };
+  }
+  if (path !== "/" && path !== "/index.html") {
+    return { view: "not-found", path };
   }
 
   // 2. Hash legacy fallback (e.g. #register -> redirect cleanly to /register)

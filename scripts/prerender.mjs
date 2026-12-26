@@ -6,7 +6,7 @@ import { pathToFileURL } from "node:url";
 
 const root = path.resolve(import.meta.dirname, "..");
 const dist = path.join(root, "dist");
-const { render, getSeo, staticPages, SITE_URL } = await import(
+const { render, getSeo, staticPages, buildSitemapXml } = await import(
   pathToFileURL(path.join(root, "node_modules/.winly-ssr/entry-server.js")).href
 );
 
@@ -19,7 +19,7 @@ function head(seo) {
   return [
     `<title>${esc(seo.title)}</title>`,
     tag("name", "description", seo.description),
-    tag("name", "robots", "index, follow, max-image-preview:large"),
+    tag("name", "robots", seo.noindex ? "noindex" : "index, follow, max-image-preview:large"),
     `<link rel="canonical" href="${seo.canonical}" />`,
     tag("property", "og:site_name", "WINLY777"),
     tag("property", "og:type", seo.type),
@@ -60,14 +60,10 @@ for (const { path: url } of staticPages) {
   await writeFile(path.join(dir, "index.html"), html);
 }
 
-const urls = staticPages
-  .map(
-    (p) =>
-      `  <url><loc>${SITE_URL}${p.path}</loc>${p.lastmod ? `<lastmod>${p.lastmod}</lastmod>` : ""}</url>`
-  )
-  .join("\n");
-await writeFile(
-  path.join(dist, "sitemap.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
-);
+const notFoundHtml = template
+  .replace(SEO_BLOCK, () => head(getSeo("/404")))
+  .replace(ROOT, () => `<div id="root">${render("/404")}</div>`);
+await writeFile(path.join(dist, "404.html"), notFoundHtml);
+
+await writeFile(path.join(dist, "sitemap.xml"), buildSitemapXml());
 console.log(`Prerendered ${staticPages.length} pages and sitemap.xml`);

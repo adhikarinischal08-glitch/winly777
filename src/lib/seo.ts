@@ -43,22 +43,27 @@ const breadcrumbs = (items: [string, string][]) => ({
   })),
 });
 
-const base = { image: abs(LOGO), imageAlt: "WINLY777 crown 777 logo", type: "website" as const };
+const base = {
+  image: abs(LOGO),
+  imageAlt: "WINLY777 – Play Juwa 777, Juwa 2.0 & GameVault 999",
+  type: "website" as const,
+};
 
 /** Single source of truth for page metadata, used by the build and in-app navigation. */
 export function getSeo(path: string): Seo {
+  // ==================== BLOG INDEX ====================
   if (path === "/blog/") {
     return {
       ...base,
-      title: "Juwa, Game Vault & Fire Kirin Guides | WINLY777",
+      title: "Juwa 777, GameVault 999 & Fire Kirin Guides | WINLY777",
       description:
-        "Plain-English guides to Juwa 777, Juwa 2.0, Game Vault 999, Fire Kirin, Orion Stars and more: login help, game types, safety checks and tips.",
+        "Free guides for Juwa 777, Juwa 2.0, GameVault 999, Fire Kirin, Orion Stars and more. Learn how to register, login, play slots & fish games, and stay safe.",
       canonical: abs(path),
       jsonLd: [
         {
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: "WINLY777 Game Guides",
+          name: "WINLY777 Game Guides – Juwa 777, GameVault 999 & More",
           url: abs(path),
           publisher,
           mainEntity: {
@@ -71,11 +76,15 @@ export function getSeo(path: string): Seo {
             })),
           },
         },
-        breadcrumbs([["Home", "/"], ["Blog", "/blog/"]]),
+        breadcrumbs([
+          ["Home", "/"],
+          ["Blog", "/blog/"],
+        ]),
       ],
     };
   }
 
+  // ==================== INDIVIDUAL BLOG POST ====================
   if (path.startsWith("/blog/")) {
     const post = getPost(path.split("/")[2]);
     if (!post)
@@ -87,6 +96,7 @@ export function getSeo(path: string): Seo {
         noindex: true,
         jsonLd: [],
       };
+
     return {
       title: post.seoTitle,
       description: post.description,
@@ -118,50 +128,80 @@ export function getSeo(path: string): Seo {
           publisher,
           mainEntityOfPage: { "@type": "WebPage", "@id": abs(post.path) },
         },
-        breadcrumbs([["Home", "/"], ["Blog", "/blog/"], [post.title, post.path]]),
+        breadcrumbs([
+          ["Home", "/"],
+          ["Blog", "/blog/"],
+          [post.title, post.path],
+        ]),
         ...(post.faqs.length
           ? [
-              {
-                "@context": "https://schema.org",
-                "@type": "FAQPage",
-                mainEntity: post.faqs.map((f) => ({
-                  "@type": "Question",
-                  name: f.question,
-                  acceptedAnswer: { "@type": "Answer", text: stripInline(f.answer) },
-                })),
-              },
-            ]
+            {
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: post.faqs.map((f) => ({
+                "@type": "Question",
+                name: f.question,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: stripInline(f.answer),
+                },
+              })),
+            },
+          ]
           : []),
       ],
     };
   }
 
-  if (path === "/download/")
+  // ==================== DOWNLOAD PAGE ====================
+  if (path === "/download/") {
     return {
       ...base,
-      title: "WINLY777 App for Android and iOS: Coming Soon",
+      title: "Download WINLY777 App – Android & iOS Coming Soon",
       description:
-        "The WINLY777 app for Android and iOS is coming soon. See what it will include, and use your account in the browser today at app.winly777.com.",
+        "The official WINLY777 app for Android and iOS is coming soon. Create your free account now and play Juwa 777, Juwa 2.0, GameVault 999 and more in the browser.",
       canonical: abs(path),
       jsonLd: [],
     };
+  }
 
+  // ==================== HOMEPAGE ====================
+  if (path === "/" || path === "") {
+    return {
+      ...base,
+      title: "WINLY777 – Play Juwa 777, Juwa 2.0 & GameVault 999 Online",
+      description:
+        "Join thousands of players on Juwa 777, Juwa 2.0, and GameVault 999. Create your free WINLY777 account in under a minute and start playing slots, fish games & more.",
+      canonical: abs("/"),
+      jsonLd: [
+        {
+          "@context": "https://schema.org",
+          ...publisher,
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: SITE_NAME,
+          url: `${SITE_URL}/`,
+          publisher: { "@id": publisher["@id"] },
+          potentialAction: {
+            "@type": "SearchAction",
+            target: `${SITE_URL}/blog/?q={search_term_string}`,
+            "query-input": "required name=search_term_string",
+          },
+        },
+      ],
+    };
+  }
+
+  // ==================== 404 ====================
   return {
     ...base,
-    title: "WINLY777: Play Juwa 777, Juwa 2.0 & Game Vault Online",
-    description:
-      "One WINLY777 account for Juwa 777, Juwa 2.0 and GameVault 999. See how to register and play, and read guides to Fire Kirin, Orion Stars and more.",
+    title: "Page Not Found | WINLY777",
+    description: "The page you are looking for does not exist or has moved.",
     canonical: abs("/"),
-    jsonLd: [
-      { "@context": "https://schema.org", ...publisher },
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        name: SITE_NAME,
-        url: `${SITE_URL}/`,
-        publisher: { "@id": publisher["@id"] },
-      },
-    ],
+    noindex: true,
+    jsonLd: [],
   };
 }
 
@@ -172,3 +212,14 @@ export const staticPages: { path: string; lastmod?: string }[] = [
   { path: "/blog/", lastmod: posts.map((p) => p.updated).sort().at(-1) },
   ...posts.map((p) => ({ path: p.path, lastmod: p.updated })),
 ];
+
+/** Build the XML sitemap from `staticPages`. */
+export function buildSitemapXml(): string {
+  const urls = staticPages
+    .map(
+      (p) =>
+        `  <url><loc>${SITE_URL}${p.path}</loc>${p.lastmod ? `<lastmod>${p.lastmod}</lastmod>` : ""}</url>`
+    )
+    .join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+}

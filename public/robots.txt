@@ -1,3 +1,7 @@
+# ============================================
+# WINLY777 Robots.txt
+# ============================================
+
 User-agent: Googlebot
 Allow: /
 
@@ -10,7 +14,15 @@ Allow: /
 User-agent: facebookexternalhit
 Allow: /
 
+# Allow all other crawlers
 User-agent: *
 Allow: /
 
+# Disallow admin / private areas (if any)
+Disallow: /api/
+Disallow: /admin/
+Disallow: /_next/
+Disallow: /private/
+
+# Sitemap
 Sitemap: https://winly777.com/sitemap.xml

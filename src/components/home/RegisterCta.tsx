@@ -27,10 +27,6 @@ export function RegisterCta() {
             <ParticleField count={16} />
 
             <div className="relative z-10">
-              <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-xs font-bold tracking-widest text-gold uppercase shadow-[0_0_15px_rgba(245,158,11,0.3)]">
-                <Sparkles className="h-3.5 w-3.5" />
-                Join The Experience
-              </span>
 
               <h2
                 id="register-cta-heading"
@@ -61,21 +57,7 @@ export function RegisterCta() {
                 </Button>
               </div>
 
-              {/* Reassurance Badges */}
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs text-white/65 pt-6 border-t border-white/10">
-                <span className="flex items-center gap-2">
-                  <Zap className="h-4 w-4 text-gold" />
-                  Instant Onboarding
-                </span>
-                <span className="flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-emerald-400" />
-                  100% Secure Sessions
-                </span>
-                <span className="flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-gold" />
-                  Unified Game Wallet
-                </span>
-              </div>
+
             </div>
           </div>
         </Reveal>

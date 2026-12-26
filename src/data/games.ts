@@ -1,11 +1,6 @@
 export type GameStatus = "available" | "unavailable" | "coming-soon";
 
-export type GameTag =
-  | "popular"
-  | "new"
-  | "arcade"
-  | "fish"
-  | "multiplayer";
+export type GameTag = "popular" | "new" | "fish-games" | "slots";
 
 export interface Game {
   id: string;
@@ -13,7 +8,6 @@ export interface Game {
   slug: string;
   image: string;
   description: string;
-  category: string;
   tags: GameTag[];
   featured?: boolean;
   status: GameStatus;
@@ -26,9 +20,8 @@ export const games: Game[] = [
     slug: "gamevault",
     image: "/images/games/game-vault-999.webp",
     description:
-      "A vault-style platform packed with popular titles and smooth cross-device play.",
-    category: "Gaming Platform",
-    tags: ["popular", "multiplayer"],
+      "Play GameVault 999 online – a top social casino packed with popular slots,and smooth cross-device play. Create your free GameVault 999 account and start winning today.",
+    tags: ["popular", "fish-games", "slots"],
     featured: true,
     status: "available",
   },
@@ -38,9 +31,8 @@ export const games: Game[] = [
     slug: "juwa",
     image: "/images/games/juwa-777.webp",
     description:
-      "A flagship gaming platform featuring a colorful collection of arcade-style game rooms.",
-    category: "Gaming Platform",
-    tags: ["popular", "arcade"],
+      "Juwa 777 slot game with 777 casino themes and smooth Android gameplay",
+    tags: ["popular", "fish-games", "slots"],
     status: "available",
   },
   {
@@ -49,9 +41,8 @@ export const games: Game[] = [
     slug: "juwa2",
     image: "/images/games/juwa-2-0.webp",
     description:
-      "The sequel experience to Juwa with refreshed visuals and more game rooms to explore.",
-    category: "Gaming Platform",
-    tags: ["new", "arcade"],
+      "Experience Juwa 2.0 – the upgraded sequel with refreshed visuals, more game rooms, smoother performance, and the latest slots & fish table games. Download Juwa 2.0 and play now.",
+    tags: ["new", "fish-games", "slots"],
     status: "available",
   },
   {
@@ -60,10 +51,9 @@ export const games: Game[] = [
     slug: "firekirin",
     image: "/images/games/fire-kirin.webp",
     description:
-      "An action-packed fish game series famous for its fiery kirin bosses and fast rounds.",
-    category: "Fish Games",
-    tags: ["popular", "fish"],
-    status: "unavailable",
+      "Play Fire Kirin online – the action-packed game. Join thousands of players on Fire Kirin today.",
+    tags: ["popular", "fish-games"],
+    status: "available",
   },
   {
     id: "orionstars",
@@ -71,10 +61,9 @@ export const games: Game[] = [
     slug: "orionstars",
     image: "/images/games/orion-stars.webp",
     description:
-      "A space-themed platform with a constellation of arcade and fish game favorites.",
-    category: "Gaming Platform",
-    tags: ["popular", "arcade"],
-    status: "unavailable",
+      "Explore Orion Stars, a space-themed social casino filled with a constellation of popular arcade games, and slots. Create your free Orion Stars account and start playing.",
+    tags: ["popular", "fish-games", "slots"],
+    status: "available",
   },
   {
     id: "milkyway",
@@ -82,10 +71,9 @@ export const games: Game[] = [
     slug: "milkyway",
     image: "/images/games/milky-way-777.webp",
     description:
-      "A cosmic gaming platform with a whole galaxy of casual game rooms.",
-    category: "Gaming Platform",
-    tags: ["new"],
-    status: "unavailable",
+      "Discover Milky Way 777 – a cosmic gaming platform with a galaxy of casual game rooms and slots. Create your Milky Way account and explore the universe of fun.",
+    tags: ["new", "slots", "fish-games"],
+    status: "available",
   },
   {
     id: "lasvegassweeps",
@@ -93,10 +81,9 @@ export const games: Game[] = [
     slug: "lasvegassweeps",
     image: "/images/games/las-vegas-sweeps.webp",
     description:
-      "A Vegas-style gaming platform with a modern lobby and quick game access.",
-    category: "Gaming Platform",
-    tags: ["popular", "arcade"],
-    status: "unavailable",
+      "Experience Las Vegas Sweeps – a Vegas-style social casino with a modern lobby, quick game access, popular slots games. Join and play Las Vegas Sweeps today.",
+    tags: ["popular", "slots", "fish-games"],
+    status: "available",
   },
   {
     id: "cashfrenzy",
@@ -104,10 +91,9 @@ export const games: Game[] = [
     slug: "cashfrenzy",
     image: "/images/games/cash-frenzy.webp",
     description:
-      "A high-energy arcade and frenzy games platform with thrilling rewards.",
-    category: "Arcade",
-    tags: ["new", "arcade"],
-    status: "unavailable",
+      "Dive into Cash Frenzy – a high-energy arcade and frenzy games platform filled with thrilling rewards, fast rounds, and exciting gameplay. Create your free Cash Frenzy account now.",
+    tags: ["new", "fish-games"],
+    status: "available",
   },
 ];
 
@@ -120,6 +106,8 @@ export const gameCategories: GameCategory[] = [
   { id: "all", label: "All Games" },
   { id: "popular", label: "Popular" },
   { id: "new", label: "New" },
+  { id: "fish-games", label: "Fish Games" },
+  { id: "slots", label: "Slots" },
 ];
 
 export const featuredGame: Game =

@@ -46,10 +46,10 @@ export function Header() {
   useEffect(() => {
     const onScroll = () => {
       const isScrolled = window.scrollY > 16;
-      setScrolled(isScrolled);
+      setScrolled((prev) => (prev === isScrolled ? prev : isScrolled));
       // If user scrolls back near the top, reset section spy so Home is active
       if (view === "home" && window.scrollY < 250) {
-        setSpySection(null);
+        setSpySection((prev) => (prev === null ? prev : null));
       }
     };
 
@@ -110,20 +110,15 @@ export function Header() {
     <>
       <header
         className={cn(
-          "sticky top-0 z-50 w-full transition-all duration-300",
+          "sticky top-0 z-50 w-full border-b transition-[background-color,border-color,box-shadow] duration-200",
           scrolled
-            ? "border-b border-white/5 bg-black/75 shadow-[0_10px_30px_rgba(0,0,0,0.6)] backdrop-blur-xl"
-            : "border-b border-transparent bg-transparent"
+            ? "border-white/5 bg-black/75 shadow-[0_10px_30px_rgba(0,0,0,0.6)] backdrop-blur-xl"
+            : "border-transparent bg-transparent"
         )}
       >
-        <div
-          className={cn(
-            "mx-auto flex max-w-7xl items-center justify-between px-4 transition-all duration-300 sm:px-6 lg:px-8",
-            scrolled ? "h-14" : "h-16 md:h-20"
-          )}
-        >
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 md:h-20 lg:px-8">
           <Logo
-            size={scrolled ? "sm" : "md"}
+            size="md"
             onClick={() => {
               setSpySection(null);
               navigate("/");

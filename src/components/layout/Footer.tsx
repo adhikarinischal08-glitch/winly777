@@ -77,19 +77,8 @@ export function Footer() {
         <div className="flex flex-col gap-4 lg:col-span-2 lg:max-w-sm">
           <Logo size="lg" />
           <p className="text-sm leading-relaxed text-muted-foreground">
-            A modern gaming and entertainment platform. Discover supported games,
-            create your account, and stay ready for the upcoming mobile apps.
+            Create your Juwa 777 account, Juwa 2.0 account, Fire Kirin or join GameVault 999 today. Download the app or play online — registration takes under a minute.
           </p>
-          <div className="flex flex-wrap gap-2">
-            <span className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface-muted px-3 py-2 text-xs text-muted-foreground">
-              <Smartphone className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-              Android — Coming Soon
-            </span>
-            <span className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface-muted px-3 py-2 text-xs text-muted-foreground">
-              <Apple className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-              iOS — Coming Soon
-            </span>
-          </div>
         </div>
 
         {/* Navigation */}
@@ -168,7 +157,7 @@ export function Footer() {
 
       <div className="border-t border-white/5">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-muted-foreground sm:flex-row sm:px-6 lg:px-8">
-          <p>© WINLY777. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} WINLY777. All rights reserved.</p>
           <p>Gaming &amp; Entertainment Platform</p>
         </div>
       </div>

@@ -69,7 +69,6 @@ export function FaqSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           id="faq-heading"
-          eyebrow="FAQ"
           title="Frequently Asked Questions"
           description="Quick answers about the WINLY777 platform."
         />

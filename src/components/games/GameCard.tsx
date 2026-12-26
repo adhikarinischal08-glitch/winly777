@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Game } from "@/data/games";
 import { BlogLink } from "@/components/blog/BlogLink";
 import { getGuideForGame } from "@/lib/blog";
@@ -70,26 +70,13 @@ export function GameCard({ game, className }: GameCardProps) {
           />
           {isAvailable ? "Available" : "Unavailable"}
         </span>
-
-        {/* Hot / Featured badge for Juwa and GameVault */}
-        {isAvailable && (
-          <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full border border-gold/40 bg-black/60 px-2.5 py-0.5 text-[10px] font-bold text-gold backdrop-blur-md">
-            <Sparkles className="h-3 w-3" />
-            Popular
-          </span>
-        )}
       </div>
 
       {/* Body */}
       <div className="flex flex-1 flex-col gap-2.5 p-4 sm:p-5">
-        <div className="flex items-center justify-between gap-2">
-          <h3 className="text-lg font-bold tracking-tight text-foreground transition-colors group-hover:text-gold-light">
-            {game.name}
-          </h3>
-          <span className="shrink-0 rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
-            {game.category}
-          </span>
-        </div>
+        <h3 className="text-lg font-bold tracking-tight text-foreground transition-colors group-hover:text-gold-light">
+          {game.name}
+        </h3>
 
         <p className="line-clamp-2 flex-1 text-xs sm:text-sm text-muted-foreground leading-relaxed">
           {game.description}

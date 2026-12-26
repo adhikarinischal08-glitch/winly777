@@ -1,9 +1,6 @@
 
 import {
   LayoutGrid,
-  MonitorSmartphone,
-  Smartphone,
-  Zap,
   type LucideIcon,
 } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -58,14 +55,13 @@ export function FeatureBento() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           id="features-heading"
-          eyebrow="Platform Features"
           title="Everything You Need in One Platform"
           description="A focused set of capabilities that keep your games, profile, and next steps in one place."
         />
 
-        <Stagger className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mt-16 md:gap-6 lg:grid-cols-4">
-          {/* Large card — game collage */}
-          <StaggerItem className="h-full sm:col-span-2 lg:col-span-2 lg:row-span-2">
+        <Stagger className="mx-auto mt-12 max-w-3xl md:mt-16">
+          {/* Game collage card */}
+          <StaggerItem className="h-full">
             <CardShell>
               <div className="flex items-start gap-3">
                 <IconChip icon={LayoutGrid} />
@@ -99,58 +95,6 @@ export function FeatureBento() {
                   </div>
                 ))}
               </div>
-            </CardShell>
-          </StaggerItem>
-
-          {/* Medium card — mobile coming soon */}
-          <StaggerItem className="h-full sm:col-span-2 lg:col-span-2">
-            <CardShell>
-              <div className="flex items-start gap-3">
-                <IconChip icon={Smartphone} />
-                <div>
-                  <h3 className="text-lg font-semibold text-foreground">
-                    Mobile Experience Coming Soon
-                  </h3>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    A dedicated WINLY777 app is in development for both major
-                    mobile platforms.
-                  </p>
-                </div>
-              </div>
-              <div className="mt-auto flex flex-wrap gap-2">
-                <span className="rounded-full border border-gold/25 bg-gold/5 px-3.5 py-1.5 text-xs font-medium text-gold-light">
-                  Android — Coming Soon
-                </span>
-                <span className="rounded-full border border-gold/25 bg-gold/5 px-3.5 py-1.5 text-xs font-medium text-gold-light">
-                  iOS — Coming Soon
-                </span>
-              </div>
-            </CardShell>
-          </StaggerItem>
-
-          {/* Small card — fast registration */}
-          <StaggerItem className="h-full">
-            <CardShell>
-              <IconChip icon={Zap} />
-              <h3 className="text-lg font-semibold text-foreground">
-                Fast Registration
-              </h3>
-              <p className="text-sm text-muted-foreground">
-                Clean and easy onboarding.
-              </p>
-            </CardShell>
-          </StaggerItem>
-
-          {/* Small card — responsive design */}
-          <StaggerItem className="h-full">
-            <CardShell>
-              <IconChip icon={MonitorSmartphone} />
-              <h3 className="text-lg font-semibold text-foreground">
-                Responsive Design
-              </h3>
-              <p className="text-sm text-muted-foreground">
-                Desktop, tablet, and mobile.
-              </p>
             </CardShell>
           </StaggerItem>
         </Stagger>

@@ -13,6 +13,7 @@ import { Logo } from "@/components/ui/Logo";
 import { BlogLink } from "@/components/blog/BlogLink";
 import { useWinlyRouter } from "@/components/router";
 import { posts } from "@/lib/blog";
+import { SITE_SUMMARY } from "@/lib/seo";
 import { APP_LOGIN_URL } from "@/lib/links";
 
 type RouteTarget = "/" | "/register" | "/download";
@@ -77,7 +78,10 @@ export function Footer() {
         <div className="flex flex-col gap-4 lg:col-span-2 lg:max-w-sm">
           <Logo size="lg" />
           <p className="text-sm leading-relaxed text-muted-foreground">
-            Create your Juwa 777 account, Juwa 2.0 account, Fire Kirin or join GameVault 999 today. Download the app or play online — registration takes under a minute.
+            {SITE_SUMMARY}
+          </p>
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            Adults of legal age only. Not legal everywhere. Play responsibly; US help: 1-800-GAMBLER.
           </p>
         </div>
 

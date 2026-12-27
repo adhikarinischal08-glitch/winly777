@@ -1,8 +1,13 @@
+import { faqItems } from "@/data/faq";
+import { games } from "@/data/games";
 import { getPost, posts, stripInline } from "@/lib/blog";
 
 export const SITE_URL = "https://winly777.com";
 const SITE_NAME = "WINLY777";
 const LOGO = "/images/winly-logo.png";
+/** One-line description of the brand, reused wherever WINLY777 is introduced. */
+export const SITE_SUMMARY =
+  "WINLY777 is a gaming platform where one account gives adults access to social sweepstakes fish table and slot games such as Juwa 777, Juwa 2.0 and Game Vault 999.";
 
 export interface Seo {
   title: string;
@@ -30,7 +35,18 @@ const publisher = {
   name: SITE_NAME,
   url: `${SITE_URL}/`,
   logo: { "@type": "ImageObject", url: abs(LOGO) },
+  description: SITE_SUMMARY,
 };
+
+const faqPage = (items: { question: string; answer: string }[]) => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: { "@type": "Answer", text: stripInline(f.answer) },
+  })),
+});
 
 const breadcrumbs = (items: [string, string][]) => ({
   "@context": "https://schema.org",
@@ -44,7 +60,8 @@ const breadcrumbs = (items: [string, string][]) => ({
 });
 
 const base = {
-  image: abs(LOGO),
+  image: abs(cover("home")),
+  wideImage: true,
   imageAlt: "WINLY777 – Play Juwa 777, Juwa 2.0 & GameVault 999",
   type: "website" as const,
 };
@@ -133,22 +150,7 @@ export function getSeo(path: string): Seo {
           ["Blog", "/blog/"],
           [post.title, post.path],
         ]),
-        ...(post.faqs.length
-          ? [
-            {
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              mainEntity: post.faqs.map((f) => ({
-                "@type": "Question",
-                name: f.question,
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: stripInline(f.answer),
-                },
-              })),
-            },
-          ]
-          : []),
+        ...(post.faqs.length ? [faqPage(post.faqs)] : []),
       ],
     };
   }
@@ -161,7 +163,12 @@ export function getSeo(path: string): Seo {
       description:
         "The official WINLY777 app for Android and iOS is coming soon. Create your free account now and play Juwa 777, Juwa 2.0, GameVault 999 and more in the browser.",
       canonical: abs(path),
-      jsonLd: [],
+      jsonLd: [
+        breadcrumbs([
+          ["Home", "/"],
+          ["Download", "/download/"],
+        ]),
+      ],
     };
   }
 
@@ -184,12 +191,8 @@ export function getSeo(path: string): Seo {
           name: SITE_NAME,
           url: `${SITE_URL}/`,
           publisher: { "@id": publisher["@id"] },
-          potentialAction: {
-            "@type": "SearchAction",
-            target: `${SITE_URL}/blog/?q={search_term_string}`,
-            "query-input": "required name=search_term_string",
-          },
         },
+        faqPage(faqItems),
       ],
     };
   }
@@ -222,4 +225,23 @@ export function buildSitemapXml(): string {
     )
     .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+}
+
+/** Plain-text site summary for AI assistants (https://llmstxt.org). */
+export function buildLlmsTxt(): string {
+  const names = games.filter((g) => g.status === "available").map((g) => g.name);
+  return [
+    `# ${SITE_NAME}`,
+    "",
+    `> ${SITE_SUMMARY}`,
+    "",
+    `Games available: ${names.join(", ")}.`,
+    "Sign up and log in: https://app.winly777.com/login",
+    "For adults of legal age only; these games are not legal everywhere.",
+    "",
+    "## Guides",
+    "",
+    ...posts.map((p) => `- [${p.title}](${abs(p.path)}): ${p.description}`),
+    "",
+  ].join("\n");
 }

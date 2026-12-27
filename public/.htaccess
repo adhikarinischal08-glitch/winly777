@@ -1,0 +1,13 @@
+AddDefaultCharset utf-8
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # One canonical host
+  RewriteCond %{HTTP_HOST} ^www\.winly777\.com$ [NC]
+  RewriteRule ^(.*)$ https://winly777.com/$1 [R=301,L]
+
+  # Registration lives in the web app
+  RewriteRule ^register/?$ https://app.winly777.com/login [R=302,L]
+</IfModule>

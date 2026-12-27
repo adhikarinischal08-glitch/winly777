@@ -1,64 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { ExternalLink, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
+import { Inline } from "@/components/blog/PostBody";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { faqItems } from "@/data/faq";
 import { cn } from "@/lib/utils";
-import { APP_LOGIN_URL } from "@/lib/links";
 
 /**
  * Accessible FAQ accordion with interactive links and smooth expandable transitions.
  */
 export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-  const renderAnswer = (answer: string) => {
-    if (answer.includes("app.winly777.com")) {
-      return (
-        <span className="inline-flex items-center gap-1.5 flex-wrap">
-          <span>Go to</span>
-          <a
-            href={APP_LOGIN_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-bold text-gold underline hover:text-gold-light transition-colors"
-          >
-            app.winly777.com/login <ExternalLink className="h-3.5 w-3.5" />
-          </a>
-        </span>
-      );
-    }
-    if (answer.includes("How It Works")) {
-      return (
-        <span>
-          Check the{" "}
-          <a
-            href="#how-it-works"
-            className="font-bold text-gold underline hover:text-gold-light transition-colors"
-          >
-            How It Works section
-          </a>{" "}
-          for account creation.
-        </span>
-      );
-    }
-    if (answer.includes("Games section")) {
-      return (
-        <span>
-          Use the{" "}
-          <a
-            href="#games"
-            className="font-bold text-gold underline hover:text-gold-light transition-colors"
-          >
-            Games section
-          </a>{" "}
-          on the landing page.
-        </span>
-      );
-    }
-    return answer;
-  };
 
   return (
     <section
@@ -127,7 +80,7 @@ export function FaqSection() {
                 >
                   <div className="overflow-hidden">
                     <p className="px-6 pb-5 text-sm text-muted-foreground leading-relaxed">
-                      {renderAnswer(item.answer)}
+                      <Inline text={item.answer} />
                     </p>
                   </div>
                 </div>

@@ -162,12 +162,12 @@ export function HowItWorks() {
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-10 text-center md:mb-14">
-          <h1
+          <h2
             id="how-it-works-heading"
             className="text-3xl font-bold tracking-tight text-foreground md:text-4xl"
           >
             How <span className="text-gold-gradient">It Works</span>
-          </h1>
+          </h2>
         </div>
 
         {/* Two-column auto-advancing showcase */}

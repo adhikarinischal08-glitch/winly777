@@ -16,7 +16,7 @@ export function AvailableGames() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="mb-10 flex flex-col items-center text-center md:mb-12">
-          <h1
+          <h2
             id="games-heading"
             className="max-w-3xl text-balance text-3xl font-bold tracking-tight text-foreground md:text-4xl"
           >
@@ -25,7 +25,7 @@ export function AvailableGames() {
               JUWA, JUWA 2.0, Fire Kirin
             </span>{" "}
             and Many More on WINLY777
-          </h1>
+          </h2>
         </Reveal>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3 xl:grid-cols-4">

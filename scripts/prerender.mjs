@@ -6,7 +6,7 @@ import { pathToFileURL } from "node:url";
 
 const root = path.resolve(import.meta.dirname, "..");
 const dist = path.join(root, "dist");
-const { render, getSeo, staticPages, buildSitemapXml } = await import(
+const { render, getSeo, staticPages, buildSitemapXml, buildLlmsTxt } = await import(
   pathToFileURL(path.join(root, "node_modules/.winly-ssr/entry-server.js")).href
 );
 
@@ -66,4 +66,5 @@ const notFoundHtml = template
 await writeFile(path.join(dist, "404.html"), notFoundHtml);
 
 await writeFile(path.join(dist, "sitemap.xml"), buildSitemapXml());
-console.log(`Prerendered ${staticPages.length} pages and sitemap.xml`);
+await writeFile(path.join(dist, "llms.txt"), buildLlmsTxt());
+console.log(`Prerendered ${staticPages.length} pages, sitemap.xml and llms.txt`);

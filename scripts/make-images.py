@@ -15,6 +15,7 @@ GAMES = {
     "sweeps.png": "las-vegas-sweeps", "cashfrenzy.png": "cash-frenzy",
 }
 COVERS = {
+    "home": ("juwa777.png", "Juwa & Game Vault", "One account for fish games and slots"),
     "juwa-777": ("juwa777.png", "Juwa 777", "Login, online play and download"),
     "juwa-2-0": ("juwa2.png", "Juwa 2.0", "Online login, sign up and download"),
     "game-vault-999": ("gamevault.jpg.jpeg", "Game Vault 999", "Online login, download and games"),
@@ -70,7 +71,7 @@ def cover(slug: str, art: str, title: str, line: str) -> None:
     d.text((70, 90), "WINLY777", font=font(38), fill="#f59e0b")
     d.text((70, 330), title, font=fit(d, title, 580, 84), fill="#ffffff", anchor="ls")
     d.text((70, 400), line, font=fit(d, line, 580, 36, False), fill="#d1d5db", anchor="ls")
-    d.text((70, 530), "winly777.com/blog", font=font(28, False), fill="#fbbf24", anchor="ls")
+    d.text((70, 530), "winly777.com", font=font(28, False), fill="#fbbf24", anchor="ls")
     bg.save(IMG / "blog" / f"{slug}.jpg", quality=84, optimize=True, progressive=True)
 
 

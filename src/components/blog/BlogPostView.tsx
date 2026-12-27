@@ -119,25 +119,27 @@ export function BlogPostView({ slug }: { slug: string }) {
           className="mt-8 aspect-[2/1] w-full rounded-2xl border border-gold/20 bg-black object-contain"
         />
 
-        <nav aria-labelledby="toc-heading" className="my-8 rounded-xl border border-border bg-surface-muted p-5">
-          <h2 id="toc-heading" className="text-lg font-semibold">In this guide</h2>
-          <ul className="mt-3 grid gap-x-6 gap-y-2 text-base sm:grid-cols-2">
-            {sections.map((s) => (
-              <li key={s.id}>
-                <a href={`#${s.id}`} className="text-muted-foreground underline-offset-4 hover:text-gold hover:underline">
-                  {s.text}
-                </a>
-              </li>
-            ))}
-            {post.faqs.length ? (
-              <li>
-                <a href="#questions" className="text-muted-foreground underline-offset-4 hover:text-gold hover:underline">
-                  Frequently asked questions
-                </a>
-              </li>
-            ) : null}
-          </ul>
-        </nav>
+        {sections.length || post.faqs.length ? (
+          <nav aria-labelledby="toc-heading" className="my-8 rounded-xl border border-border bg-surface-muted p-5">
+            <h2 id="toc-heading" className="text-lg font-semibold">In this guide</h2>
+            <ul className="mt-3 grid gap-x-6 gap-y-2 text-base sm:grid-cols-2">
+              {sections.map((s) => (
+                <li key={s.id}>
+                  <a href={`#${s.id}`} className="text-muted-foreground underline-offset-4 hover:text-gold hover:underline">
+                    {s.text}
+                  </a>
+                </li>
+              ))}
+              {post.faqs.length ? (
+                <li>
+                  <a href="#questions" className="text-muted-foreground underline-offset-4 hover:text-gold hover:underline">
+                    Frequently asked questions
+                  </a>
+                </li>
+              ) : null}
+            </ul>
+          </nav>
+        ) : null}
 
         <PostBody blocks={post.blocks} />
 

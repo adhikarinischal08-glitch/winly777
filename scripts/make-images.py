@@ -26,6 +26,7 @@ COVERS = {
     "cash-frenzy": ("cashfrenzy.png", "Cash Frenzy", "Free coins and real money facts"),
     "juwa-777-vs-juwa-2": ("juwa2.png", "Juwa 777 vs 2.0", "What is the difference?"),
     "fish-table-games": ("firekirn.png", "Fish Table Games", "How to play online, with tips"),
+    "juwa-new-year-bonus": ("juwa777.png", "Juwa New Year Bonus", "2027 offers, rules & cashout limits"),
 }
 
 

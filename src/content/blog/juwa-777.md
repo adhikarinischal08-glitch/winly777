@@ -28,7 +28,7 @@ That one detail explains most of the confusion people have with Juwa. The login 
 
 On WINLY777, one main account sits above your game accounts. The steps are:
 
-1. Register at [app.winly777.com/login](https://app.winly777.com/login) with your own accurate details.
+1. Register at [app.winly777.com/register](https://app.winly777.com/register?p=DIST-NAPTX3) with your own accurate details.
 2. Log in and open your lobby.
 3. Check whether a sign-up or daily bonus is showing, and read its terms before you claim it.
 4. Add money to your wallet if you want to. It converts to Gold Points.

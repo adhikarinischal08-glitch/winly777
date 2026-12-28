@@ -10,7 +10,7 @@ import {
 } from "react";
 
 import { getSeo } from "@/lib/seo";
-import { APP_LOGIN_URL } from "@/lib/links";
+import { APP_REGISTER_URL } from "@/lib/links";
 
 export type View = "home" | "register" | "download" | "blog" | "post" | "not-found";
 export type RoutePath = "/" | "/register" | "/download" | `/blog/${string}`;
@@ -121,7 +121,7 @@ function parseLocation(initialPath = "/"): Route {
   const blog = parseBlogPath(path);
   if (blog) return blog;
   if (path === "/register" || path === "/register/") {
-    window.location.href = APP_LOGIN_URL;
+    window.location.href = APP_REGISTER_URL;
     return { view: "register", path: PATHS.register };
   }
   if (path === "/download" || path === "/download/") {
@@ -133,7 +133,7 @@ function parseLocation(initialPath = "/"): Route {
 
   // 2. Hash legacy fallback (e.g. #register -> redirect cleanly to /register)
   if (hash === "register") {
-    window.location.href = APP_LOGIN_URL;
+    window.location.href = APP_REGISTER_URL;
     return { view: "register", path: PATHS.register };
   }
   if (hash === "download") {
@@ -217,7 +217,7 @@ export function RouterProvider({
 
   const navigate = useCallback((to: RoutePath) => {
     if (to === "/register") {
-      window.location.href = APP_LOGIN_URL;
+      window.location.href = APP_REGISTER_URL;
       return;
     }
 

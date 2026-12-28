@@ -1,6 +1,7 @@
 import { faqItems } from "@/data/faq";
 import { games } from "@/data/games";
 import { getPost, posts, stripInline } from "@/lib/blog";
+import { APP_LOGIN_URL, APP_REGISTER_URL } from "@/lib/links";
 
 export const SITE_URL = "https://winly777.com";
 const SITE_NAME = "WINLY777";
@@ -236,7 +237,8 @@ export function buildLlmsTxt(): string {
     `> ${SITE_SUMMARY}`,
     "",
     `Games available: ${names.join(", ")}.`,
-    "Sign up and log in: https://app.winly777.com/login",
+    `Sign up: ${APP_REGISTER_URL}`,
+    `Log in: ${APP_LOGIN_URL}`,
     "For adults of legal age only; these games are not legal everywhere.",
     "",
     "## Guides",

@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { GoldGlow, GridBackground, RedGlow } from "@/components/ui/effects";
 import { cn } from "@/lib/utils";
-import { APP_LOGIN_URL } from "@/lib/links";
+import { APP_LOGIN_URL, APP_REGISTER_URL } from "@/lib/links";
 
 const AUTOPLAY_INTERVAL_MS = 3500;
 
@@ -303,7 +303,7 @@ export function HowItWorks() {
 
                     {idx === STEPS.length - 1 && (
                       <a
-                        href={APP_LOGIN_URL}
+                        href={APP_REGISTER_URL}
                         target="_blank"
                         rel="noopener noreferrer"
                         tabIndex={isActive ? 0 : -1}

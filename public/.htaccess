@@ -9,5 +9,8 @@ ErrorDocument 404 /404.html
   RewriteRule ^(.*)$ https://winly777.com/$1 [R=301,L]
 
   # Registration lives in the web app
-  RewriteRule ^register/?$ https://app.winly777.com/login [R=302,L]
+  # A referral code already in the address (?p=...) is kept; otherwise ours is added
+  RewriteCond %{QUERY_STRING} (^|&)p=[^&]
+  RewriteRule ^register/?$ https://app.winly777.com/register [R=302,L]
+  RewriteRule ^register/?$ https://app.winly777.com/register?p=DIST-NAPTX3 [R=302,L]
 </IfModule>

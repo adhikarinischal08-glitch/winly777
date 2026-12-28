@@ -29,7 +29,7 @@ For a side-by-side view, read [Juwa 777 vs Juwa 2.0](/blog/juwa-777-vs-juwa-2/).
 
 You cannot reliably register on the game's own page. An operator issues the account. On WINLY777 it works like this:
 
-1. Create your WINLY777 account at [app.winly777.com/login](https://app.winly777.com/login).
+1. Create your WINLY777 account at [app.winly777.com/register](https://app.winly777.com/register?p=DIST-NAPTX3).
 2. Log in and find Juwa 2.0 in the game lobby.
 3. Create your Juwa 2.0 game account.
 4. Save the game username and password in a password manager.

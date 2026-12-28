@@ -25,7 +25,7 @@ export const faqItems: FaqItem[] = [
   {
     question: "How do I create a WINLY777 account?",
     answer:
-      "Register at [app.winly777.com/login](https://app.winly777.com/login) with your own accurate details, then choose a game in your lobby and create your game account. [How It Works](#how-it-works) shows each step.",
+      "Register at [app.winly777.com/register](https://app.winly777.com/register?p=DIST-NAPTX3) with your own accurate details, then choose a game in your lobby and create your game account. [How It Works](#how-it-works) shows each step.",
   },
   {
     question: "How do I log in and play?",

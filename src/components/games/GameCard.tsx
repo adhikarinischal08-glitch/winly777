@@ -7,7 +7,7 @@ import { getGuideForGame } from "@/lib/blog";
 import { Button } from "@/components/ui/winly-button";
 import { useRevealVisible } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
-import { APP_LOGIN_URL } from "@/lib/links";
+import { APP_REGISTER_URL } from "@/lib/links";
 
 interface GameCardProps {
   game: Game;
@@ -88,7 +88,7 @@ export function GameCard({ game, className }: GameCardProps) {
               variant="gold"
               size="sm"
               onClick={() => {
-                window.location.href = APP_LOGIN_URL;
+                window.location.href = APP_REGISTER_URL;
               }}
               aria-label={`Play ${game.name} on WINLY777`}
               className="group/btn w-full justify-center bg-gradient-to-r from-gold via-amber-500 to-gold-dark font-bold text-[#160a04] shadow-[0_0_15px_rgba(245,158,11,0.3)] hover:brightness-110"

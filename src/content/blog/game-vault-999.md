@@ -28,7 +28,7 @@ There are unrelated things with similar names, too. GameVault is also the name o
 
 There is no public sign-up form on the platform, so do not waste time looking for one. On WINLY777:
 
-1. Register or log in at [app.winly777.com/login](https://app.winly777.com/login).
+1. Register or log in at [app.winly777.com/register](https://app.winly777.com/register?p=DIST-NAPTX3).
 2. Choose GameVault 999 from the available games.
 3. Create your game account and note the username and password.
 4. Open Game Vault through the access link for your account.

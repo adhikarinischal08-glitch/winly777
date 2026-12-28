@@ -14,7 +14,7 @@ import { BlogLink } from "@/components/blog/BlogLink";
 import { useWinlyRouter } from "@/components/router";
 import { posts } from "@/lib/blog";
 import { SITE_SUMMARY } from "@/lib/seo";
-import { APP_LOGIN_URL } from "@/lib/links";
+import { APP_REGISTER_URL } from "@/lib/links";
 
 type RouteTarget = "/" | "/register" | "/download";
 
@@ -60,7 +60,7 @@ export function Footer() {
 
   const handleLink = (l: FooterLink) => {
     if (l.route === "/register") {
-      window.location.href = APP_LOGIN_URL;
+      window.location.href = APP_REGISTER_URL;
       return;
     }
     if (l.section) goToSection(l.section);

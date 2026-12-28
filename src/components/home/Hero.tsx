@@ -6,7 +6,7 @@ import {
   RedGlow,
 } from "@/components/ui/effects";
 import { PhoneMockup } from "@/components/ui/PhoneMockup";
-import { APP_LOGIN_URL } from "@/lib/links";
+import { APP_REGISTER_URL } from "@/lib/links";
 
 /* ------------------------------ hero visual ---------------------------- */
 
@@ -70,7 +70,7 @@ export function Hero() {
                 <Button
                   size="lg"
                   onClick={() => {
-                    window.location.href = APP_LOGIN_URL;
+                    window.location.href = APP_REGISTER_URL;
                   }}
                   className="w-full sm:w-auto bg-gradient-to-r from-gold via-amber-400 to-amber-500 font-extrabold text-[#160a04] shadow-[0_0_25px_rgba(245,158,11,0.5)] hover:scale-105 hover:brightness-110 transition-all"
                 >

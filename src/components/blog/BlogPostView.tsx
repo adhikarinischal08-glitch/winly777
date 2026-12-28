@@ -2,7 +2,7 @@ import { BlogLink } from "@/components/blog/BlogLink";
 import { Inline, PostBody } from "@/components/blog/PostBody";
 import { PostCard } from "@/components/blog/PostCard";
 import { formatDate, getPost, getRelated, type BlogPost } from "@/lib/blog";
-import { APP_LOGIN_URL } from "@/lib/links";
+import { APP_REGISTER_URL } from "@/lib/links";
 
 const LAW_URL =
   "https://www.venable.com/insights/publications/2026/05/states-escalate-crackdown-on-sweepstakes-casinos";
@@ -27,7 +27,7 @@ function PlayBox({ post }: { post: BlogPost }) {
           : "You can play Juwa 777, Juwa 2.0 and GameVault 999 with one WINLY777 account today."}
       </p>
       <a
-        href={APP_LOGIN_URL}
+        href={APP_REGISTER_URL}
         className="mt-5 inline-flex h-12 items-center justify-center rounded-lg bg-gradient-to-r from-gold via-amber-400 to-amber-500 px-7 text-base font-bold text-[#160a04] transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-2 focus-visible:ring-offset-black"
       >
         Register or log in

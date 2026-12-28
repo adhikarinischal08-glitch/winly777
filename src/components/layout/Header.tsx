@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/winly-button";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { useWinlyRouter, type View } from "@/components/router";
 import { cn } from "@/lib/utils";
-import { APP_LOGIN_URL } from "@/lib/links";
+import { APP_REGISTER_URL } from "@/lib/links";
 
 export interface NavItem {
   label: string;
@@ -165,7 +165,7 @@ export function Header() {
             <Button
               size="sm"
               onClick={() => {
-                window.location.href = APP_LOGIN_URL;
+                window.location.href = APP_REGISTER_URL;
               }}
               className="hidden sm:inline-flex bg-gradient-to-r from-gold via-amber-400 to-amber-500 font-extrabold text-[#160a04] shadow-[0_0_15px_rgba(245,158,11,0.4)] hover:brightness-110 hover:scale-105 transition-all"
             >
@@ -191,7 +191,7 @@ export function Header() {
         onNavigate={handleNav}
         onRegister={() => {
           setMenuOpen(false);
-          window.location.href = APP_LOGIN_URL;
+          window.location.href = APP_REGISTER_URL;
         }}
         activeChecker={isItemActive}
       />

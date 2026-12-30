@@ -6,6 +6,7 @@ category: How to play
 image: /images/games/fire-kirin.webp
 imageAlt: Fire Kirin fish game logo
 date: 2026-12-22
+updated: 2026-12-30
 order: 10
 related: fire-kirin, game-vault-999, juwa-777
 ---
@@ -42,6 +43,35 @@ This is why the screen can feel generous while your balance falls. Count shots, 
 6. After ten minutes, check your balance against where you began.
 
 If your balance is dropping quickly, change how you play before you change your bet.
+
+## How to play fish tables on your phone
+
+You can play fish tables on a phone through a browser or an app, depending on the platform. The rules stay the same. What changes is the smaller screen, the touch controls and the connection.
+
+### Browser or app?
+
+- **Browser.** There is nothing to install, and it is usually the simplest route on an iPhone. Not every platform offers it, so check the access details for your game account.
+- **Android app.** Many fish game apps are APK files from outside Google Play. Use only the link supplied with your account, and keep Play Protect switched on.
+- **iPhone.** An APK cannot run on iOS. Avoid any page that offers one for iPhone.
+
+The [Juwa 2.0](/blog/juwa-2-0/), [Juwa 777](/blog/juwa-777/) and [Game Vault](/blog/game-vault-999/) guides cover the options for each platform.
+
+### Set up your phone first
+
+1. Turn the phone sideways if the game allows it. A wider view shows more of each fish's path.
+2. Use the connection that is steadiest where you are, whether that is Wi-Fi or mobile data.
+3. Close other apps, and charge the phone if the battery is low.
+4. Silence calls and notifications, so a pop-up does not cover the table.
+5. Find the bet and auto-fire buttons before you take a shot.
+
+### Aim and shoot on a touch screen
+
+On many tables you tap where you want to shoot, and holding your finger down may keep firing. Try one tap at the lowest bet to see how your game behaves.
+
+- Tap just ahead of the fish, and keep your hand clear of its path.
+- Use short, single taps so you can count what you spend.
+- Check the bet value often. The plus and minus buttons are small and easy to press by mistake.
+- Stop firing if the game stutters. Your shots may still be costing credits.
 
 ## Fish table game tips that actually help
 
@@ -117,7 +147,7 @@ There is no guaranteed method. Low power, small groups, a shot limit and a fixed
 
 ### Can I play fish tables on my phone?
 
-Yes. They work well on touch screens. A tablet or computer gives you more room to aim.
+Yes. You can play in a phone browser or an app, depending on the platform. Turn the phone sideways if the game allows it, use a steady connection and start at the lowest bet. A tablet or computer gives you more room to aim.
 
 ### Are online fish tables legal?
 
